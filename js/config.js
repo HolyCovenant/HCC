@@ -26,6 +26,10 @@ window.HCC = {
     { id: "williams", name: "Tad Williams" }
   ],
 
+  // Shown on the home page in place of "This Week: ..." whenever the schedule
+  // sheet cannot be reached or has no coming service in it.
+  fallbackLine: "Hymns | Lectionary Readings | Creeds & Prayer | Expositional Preaching | Lord's Supper",
+
   // How many upcoming services to list at the bottom of the home page.
   upcomingCount: 5,
 

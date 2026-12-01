@@ -10,6 +10,8 @@
   var root = doc.documentElement;
   var fromFolder = location.protocol === "file:";
 
+  if (fromFolder) root.classList.add("local");   // lets the folder preview show where photographs are wanted
+
   function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
   function make(tag, cls, text) {
     var e = doc.createElement(tag);
@@ -257,6 +259,21 @@
     [/^lent/i, "this Lenten Season"],
     [/^easter/i, "this Easter Season"]
   ];
+  /* The season also lends its colour to a few small details (see the top of style.css). */
+  var SEASON_KEYS = [[/^(advent|lessons)/i, "advent"], [/^christmas/i, "christmas"], [/^epiphany/i, "epiphany"],
+                     [/^(lent|ash|palm|holy|maundy|good friday)/i, "lent"], [/^easter/i, "easter"], [/^pentecost/i, "pentecost"]];
+  function setSeason(entries) {
+    var today = todayIso(), key = "";
+    var next = entries.filter(function (x) { return x.date >= today; });
+    if (next.length) for (var i = 0; i < SEASON_KEYS.length; i++) if (SEASON_KEYS[i][0].test(next[0].season)) { key = SEASON_KEYS[i][1]; break; }
+    if (key) root.setAttribute("data-season", key); else root.removeAttribute("data-season");
+    try { localStorage.setItem("hcc-season", JSON.stringify({ t: Date.now(), key: key })); } catch (e) {}
+  }
+  try {
+    var keptSeason = JSON.parse(localStorage.getItem("hcc-season") || "null");
+    if (!fromFolder && keptSeason && keptSeason.key && Date.now() - keptSeason.t < 3 * 864e5) root.setAttribute("data-season", keptSeason.key);
+  } catch (e) {}
+
   function seasonLine(season) {
     for (var i = 0; i < SEASON_LINES.length; i++) if (SEASON_LINES[i][0].test(season || "")) return SEASON_LINES[i][1];
     return "";
@@ -318,7 +335,8 @@
         p.appendChild(doc.createTextNode("."));
         weekBox.appendChild(p);
       });
-      weekBox.hidden = !now.length;
+      if (!now.length) weekBox.appendChild(make("p", "", cfg.fallbackLine || "Hymns | Lectionary Readings | Creeds & Prayer | Expositional Preaching | Lord's Supper"));
+      weekBox.hidden = false;
       weekBox.classList.remove("waiting");
     }
 
@@ -358,13 +376,20 @@
     }
   }
 
+  /* When the sheet cannot be reached, the home page still says something true. */
   function plainHome() {
     setHeroImage("");
     var weekBox = doc.getElementById("this-week");
-    if (weekBox) weekBox.hidden = true;
+    if (weekBox) {
+      weekBox.textContent = "";
+      weekBox.appendChild(make("p", "", cfg.fallbackLine || "Hymns | Lectionary Readings | Creeds & Prayer | Expositional Preaching | Lord's Supper"));
+      weekBox.hidden = false;
+      weekBox.classList.remove("waiting");
+    }
   }
   function applySheet(data) {
     showNotice(data.notice);
+    if (data.entries.length) setSeason(data.entries);
     if (!hero) return;
     if (data.entries.length) { renderHome(data.entries); painted = true; }
     else if (!painted) plainHome();
