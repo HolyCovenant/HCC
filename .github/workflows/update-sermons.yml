@@ -1,0 +1,62 @@
+# Copies the sermon list from Yet Another Sermon Host into data/sermons.json
+# every hour, so the website's Sermons page stays current on its own.
+name: Update sermons
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # every hour, at 23 minutes past
+  workflow_dispatch:        # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch sermons from YASH
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = "https://yetanothersermon.host/_/holycovenant/public-api/v1/sermons/"
+          out = []
+          while url:
+              req = urllib.request.Request(url, headers={"User-Agent": "holy-covenant.org sermon list"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  page = json.load(r)
+              for s in page.get("results", []):
+                  audio = s.get("audio_link") or {}
+                  link = (audio.get("download_url") or "").split("://")[-1]
+                  out.append({
+                      "id": s["id"],
+                      "title": s.get("title") or "",
+                      "date": s.get("date") or "",
+                      "time": s.get("time") or "",
+                      "passages": s.get("passages") or [],
+                      "series": (s.get("series") or {}).get("name", ""),
+                      "preachers": [p.get("name", "") for p in s.get("preachers") or []],
+                      "audio": ("https://" + link) if link else "",
+                      "duration": audio.get("duration") or 0,
+                      "image": s.get("image") or "",
+                      "type": s.get("meeting_type") or "",
+                      "description": s.get("description") or "",
+                  })
+              url = page.get("next")
+          if not out:
+              raise SystemExit("No sermons came back; keeping the old list.")
+          os.makedirs("data", exist_ok=True)
+          with open("data/sermons.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=1)
+          print(len(out), "sermons saved")
+          PY
+
+      - name: Save the list if it changed
+        run: |
+          git config user.name "sermon-update"
+          git config user.email "sermon-update@users.noreply.github.com"
+          git add data/sermons.json
+          git diff --cached --quiet && echo "No change" && exit 0
+          git commit -m "Update sermon list"
+          git push
