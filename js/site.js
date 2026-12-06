@@ -308,7 +308,8 @@
     var today = todayIso();
     var past = entries.filter(function (x) { return x.date < today; });
     var next = entries.filter(function (x) { return x.date >= today; });
-    var now = next.filter(function (x) { return x.date === next[0].date; });
+    // Only the first row for the coming date is "This Week"; a second service that day leads the upcoming list.
+    var now = next.slice(0, 1);
     var later = next.slice(now.length, now.length + (cfg.upcomingCount || 5));
 
     setHeroImage(now.length ? now[0].image : "");

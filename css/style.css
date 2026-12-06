@@ -49,7 +49,10 @@ body {
 }
 html[data-season] body { border-top-color: var(--season); }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--gold-deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* Links are not underlined unless marked with class "u"; text links show an underline on hover. */
+a { color: var(--gold-deep); text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.u, p a:hover, li a:hover { text-decoration: underline; }
+.btn:hover, .nav a:hover, .brand:hover { text-decoration: none; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--gold-deep); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--gold); line-height: 1.12; margin: 0 0 .6em; text-wrap: balance; }
