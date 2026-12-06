@@ -8,6 +8,9 @@ window.HCC = {
   // Folder holding the sermon series pictures, and the picture used when the
   // one named in the sheet is missing.
   seriesFolder: "series-images/",
+
+  // The sermon list that GitHub refreshes every hour from Yet Another Sermon Host.
+  sermonsLive: "https://raw.githubusercontent.com/HolyCovenant/HCC/main/data/sermons.json",
   defaultImage: "hcc.jpg",
 
   // Contact form check (Cloudflare Turnstile). Paste the SITE KEY between the

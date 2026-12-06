@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sermons | Holy Covenant Church</title>
-<meta name="description" content="Listen to recent audio from Holy Covenant Church.">
+<meta name="description" content="Listen to sermons preached at Holy Covenant Church in Wheaton, Illinois.">
 <link rel="canonical" href="https://holy-covenant.org/sermons">
 <meta name="theme-color" content="#e4e5e1">
 <meta name="robots" content="noindex">
 <meta property="og:site_name" content="Holy Covenant Church">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sermons | Holy Covenant Church">
-<meta property="og:description" content="Listen to recent audio from Holy Covenant Church.">
+<meta property="og:description" content="Listen to sermons preached at Holy Covenant Church in Wheaton, Illinois.">
 <meta property="og:url" content="https://holy-covenant.org/sermons">
 <meta property="og:image" content="https://holy-covenant.org/images/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -46,15 +46,29 @@
   </div>
 </header>
 <main id="main">
-<section class="section">
+<section class="section sermons-top">
   <div class="narrow center">
     <span class="rule"></span>
     <h1>Sermons</h1>
-    <p>Listen to recent audio from Holy Covenant Church.</p>
+    <p>Listen to sermons preached at Holy Covenant Church.</p>
   </div>
-  <div class="wrap sermon-embed">
-    <div id="yash-embed-sermons" data-url="https://yetanothersermon.host/_/holycovenant/embed_v2/"></div>
-    <script src="https://yetanothersermon.host/js/embed.js" defer data-id="yash-embed-sermons"></script>
+</section>
+
+<section class="section sermons-page">
+  <div class="wrap waiting" id="sermons-app" aria-live="polite">
+    <article class="sermon-feature" id="sermon-feature" hidden></article>
+
+    <form class="sermon-filters" id="sermon-filters" role="search" aria-label="Find a sermon">
+      <div class="f wide"><label for="f-search">Search</label><input id="f-search" type="search" placeholder="Passage, title, or preacher" autocomplete="off"></div>
+      <div class="f"><label for="f-series">Series</label><select id="f-series"><option value="">All series</option></select></div>
+      <div class="f"><label for="f-preacher">Preacher</label><select id="f-preacher"><option value="">All preachers</option></select></div>
+      <div class="f"><label for="f-book">Book</label><select id="f-book"><option value="">All books</option></select></div>
+      <div class="f"><label for="f-year">Year</label><select id="f-year"><option value="">All years</option></select></div>
+    </form>
+    <p class="sermon-count"><span id="sermon-count"></span> <button class="linkish" type="button" id="f-clear" hidden>Clear filters</button></p>
+
+    <ul class="sermon-list" id="sermon-list"></ul>
+    <p class="center"><button class="btn ghost" type="button" id="sermon-more" hidden>Show more sermons</button></p>
     <noscript><p class="center">Please turn on JavaScript in your browser to play our sermons.</p></noscript>
   </div>
 </section>
@@ -89,5 +103,6 @@
 </footer>
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
+<script src="js/sermons.js"></script>
 </body>
 </html>
