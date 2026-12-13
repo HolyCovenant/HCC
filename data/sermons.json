@@ -1,5 +1,23 @@
 [
  {
+  "id": 108871,
+  "title": "Bair - Isaiah 61",
+  "date": "2026-12-13",
+  "time": "10:00:00",
+  "passages": [
+   "Isaiah 61:1-11"
+  ],
+  "series": "Advent 2026",
+  "preachers": [
+   "Daniel Bair"
+  ],
+  "audio": "https://yetanothersermon.host/_/holycovenant/media/mp3/106596.mp3",
+  "duration": 2215,
+  "image": "https://yash.b-cdn.net/media/images/church_400/dc1699e6-140e-47b4-b83f-318868d3ee47-advent.png?width=256",
+  "type": "Sunday Morning",
+  "description": ""
+ },
+ {
   "id": 108704,
   "title": "Isaiah 40:1-11 - Papendorf",
   "date": "2026-12-06",
